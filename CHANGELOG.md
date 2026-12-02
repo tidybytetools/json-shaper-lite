@@ -2,6 +2,10 @@
 
 What changed in json-shaper-lite, newest first.
 
+## 1.1.4 - 2026-12-02
+
+- Links now point to tidybytetools.com. The package is also listed in the MCP Registry as `com.tidybytetools/json-shaper-lite`, under our own domain. No code changes.
+
 ## 1.1.3 - 2026-12-02
 
 - MCP Registry listing: plainer description, an icon, and links to the hosted paid version ([API.market](https://api.market/store/tidy-byte-tools/tidy-byte-tools-api)). No code changes.

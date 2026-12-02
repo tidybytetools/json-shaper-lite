@@ -58,6 +58,7 @@ Also searched as: ES: convertir CSV a JSON, notas a JSON / PT: converter CSV par
 - **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/cznmeo)** — app logs and US address parsing
 
 <!-- mcp-name: io.github.tidybytetools/json-shaper-lite -->
+<!-- mcp-name: com.tidybytetools/json-shaper-lite -->
 
 ## Install
 
