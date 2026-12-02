@@ -2,6 +2,10 @@
 
 What changed in json-shaper-lite, newest first.
 
+## 1.1.3 - 2026-12-02
+
+- MCP Registry listing: plainer description, an icon, and links to the hosted paid version ([API.market](https://api.market/store/tidy-byte-tools/tidy-byte-tools-api)). No code changes.
+
 ## 1.1.2 - 2026-11-10
 
 - CSV and Markdown tables no longer drop extra fields or hide missing columns. A row that is longer than the header is now an error (exit 1). A short row keeps every header key and fills the empty ones with null.

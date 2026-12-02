@@ -54,6 +54,7 @@ Also searched as: ES: convertir CSV a JSON, notas a JSON / PT: converter CSV par
 
 - **[Website](https://tidybytetools.github.io/tools/json-shaper/)** — product page with prices and options
 - **[Excel & CSV to JSON on Apify](https://apify.com/tidybytetools/excel-to-json?ref=readme)** — a pay-per-use cloud tool for Excel and CSV files (not for `key: value` notes or Markdown tables)
+- **[Hosted API on API.market](https://api.market/store/tidy-byte-tools/tidy-byte-tools-api)** — the same text-to-JSON shaping as a pay-per-call web API (`/v1/json-shaper`), no install
 - **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/cznmeo)** — app logs and US address parsing
 
 <!-- mcp-name: io.github.tidybytetools/json-shaper-lite -->
