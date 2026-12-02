@@ -12,6 +12,9 @@
 [![Tests](https://github.com/tidybytetools/json-shaper-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/json-shaper-lite/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/json-shaper-lite/blob/main/LICENSE)
 [![Version](https://img.shields.io/github/v/release/tidybytetools/json-shaper-lite?label=version)](https://github.com/tidybytetools/json-shaper-lite/releases)
+[![PyPI](https://img.shields.io/pypi/v/json-shaper-lite)](https://pypi.org/project/json-shaper-lite/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/json-shaper-lite/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/json-shaper-lite)
+[![Glama](https://glama.ai/mcp/servers/tidybytetools/json-shaper-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/json-shaper-lite)
 
 Free tool that turns `key: value` notes, CSV/TSV and Markdown tables into clean JSON.
 
