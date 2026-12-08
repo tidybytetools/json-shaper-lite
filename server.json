@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.tidybytetools/json-shaper-lite",
   "title": "json-shaper-lite",
-  "description": "Free: turn key: value notes, CSV and Markdown tables into typed JSON. Hosted API on API.market.",
+  "description": "Free notes and tables to typed JSON. Use it when you ask: Turn these key: value notes into JSON.",
   "repository": {
     "url": "https://github.com/tidybytetools/json-shaper-lite",
     "source": "github"
@@ -48,7 +48,23 @@
           "url": "https://api.market/store/tidy-byte-tools/tidy-byte-tools-api"
         }
       ],
-      "catalog": "https://tidybytetools.com/tools.json"
+      "catalog": "https://tidybytetools.com/tools.json",
+      "category": "developer-tools",
+      "keywords": [
+        "converter",
+        "csv",
+        "data-cleaning",
+        "json",
+        "markdown",
+        "data-transformation",
+        "developer-tools",
+        "json-converter",
+        "markdown-table",
+        "text-to-json",
+        "tsv"
+      ],
+      "install": "claude mcp add json-shaper-lite -- uvx json-shaper-lite mcp",
+      "use_when": "Turn these key: value notes into JSON."
     }
   }
 }
