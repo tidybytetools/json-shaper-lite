@@ -9,6 +9,9 @@
 
 # json-shaper-lite
 
+**Install in Claude Code:** `claude mcp add json-shaper-lite -- uvx json-shaper-lite mcp`  
+**Use it when you ask:** "Turn these key: value notes into JSON."
+
 [![Tests](https://github.com/tidybytetools/json-shaper-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/json-shaper-lite/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/json-shaper-lite/blob/main/LICENSE)
 [![Version](https://img.shields.io/github/v/release/tidybytetools/json-shaper-lite?label=version)](https://github.com/tidybytetools/json-shaper-lite/releases)
