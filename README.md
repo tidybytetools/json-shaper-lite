@@ -50,7 +50,7 @@ Output from an actual run of `json-shaper-lite`:
 
 Header names are cleaned, prices stay numbers, and yes/no become true/false. `key: value` notes and Markdown tables work the same way. This free tool makes flat JSON; it does not flatten nested JSON the other direction.
 
-Need app logs or US addresses parsed too? The paid version does that: **[json-shaper on Gumroad](https://tidybyte.gumroad.com/l/cznmeo)**
+Need app logs or US addresses parsed too? The paid version does that: **[json-shaper on Gumroad](https://tidybyte.gumroad.com/l/cznmeo?utm_source=github&utm_medium=readme&utm_campaign=json-shaper-lite)**
 
 Plain code, not AI, so the same text always gives the same JSON. Runs on your own computer. MIT license. Works with Python 3.10 and newer, on Windows, Mac and Linux.
 
@@ -58,10 +58,10 @@ Also searched as: ES: convertir CSV a JSON, notas a JSON / PT: converter CSV par
 
 ## Links
 
-- **[Website](https://tidybytetools.com/tools/json-shaper/)** — product page with prices and options
+- **[Website](https://tidybytetools.com/tools/json-shaper/?utm_source=github&utm_medium=readme&utm_campaign=json-shaper-lite)** — product page with prices and options
 - **[Excel & CSV to JSON on Apify](https://apify.com/tidybytetools/excel-to-json?ref=readme)** — a pay-per-use cloud tool for Excel and CSV files (not for `key: value` notes or Markdown tables)
 - **[Hosted API on API.market](https://api.market/store/tidy-byte-tools/tidy-byte-tools-api)** — the same text-to-JSON shaping as a pay-per-call web API (`/v1/json-shaper`), no install
-- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/cznmeo)** — app logs and US address parsing
+- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/cznmeo?utm_source=github&utm_medium=readme&utm_campaign=json-shaper-lite)** — app logs and US address parsing
 
 <!-- mcp-name: io.github.tidybytetools/json-shaper-lite -->
 <!-- mcp-name: com.tidybytetools/json-shaper-lite -->
@@ -178,7 +178,7 @@ Both return `{"format": "csv", "data": [...]}`. `format` can be `auto`, `kv`, `c
 
 ## Lite vs paid
 
-| | lite (free) | [json-shaper](https://tidybyte.gumroad.com/l/cznmeo) |
+| | lite (free) | [json-shaper](https://tidybyte.gumroad.com/l/cznmeo?utm_source=github&utm_medium=readme&utm_campaign=json-shaper-lite) |
 |---|---|---|
 | key: value notes, CSV/TSV, Markdown tables | yes | yes |
 | App logs (timestamp, level, message, key=value fields) | no | yes |
