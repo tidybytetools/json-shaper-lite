@@ -2,7 +2,7 @@
 """json-shaper-lite (MIT): free edition. Pro adds log parsing + address splitting: turn messy text into clean JSON. This file uses only the Python standard library; the MCP server (json_shaper_lite_mcp.py) needs the mcp package."""
 import argparse, csv, io, json, re, sys
 
-__version__ = "1.1.4"
+__version__ = "1.2.0"
 PRO_URL = "https://tidybyte.gumroad.com/l/cznmeo"
 PRO_LINE = f"Need log files parsed too? json-shaper (paid) does that: {PRO_URL}"
 
@@ -67,15 +67,23 @@ def shape(text, fmt="auto"):
     fmt = detect(text) if fmt == "auto" else fmt
     return {"format": fmt, "data": PARSERS[fmt](text)}
 
+MCP_HELP = 'The MCP server needs the optional "mcp" package. Install it with:  pip install "json-shaper-lite[mcp]"'
+
+
 def run_mcp():
-    """Start the stdio MCP server (needs the mcp package, which pip installs for you)."""
+    """Start the stdio MCP server (needs the optional mcp extra)."""
     try:
         import json_shaper_lite_mcp
     except ImportError as e:
-        print(f"error: the MCP server needs the mcp package ({e}). Run: pip install json-shaper-lite", file=sys.stderr)
+        print(f"error: {MCP_HELP}\n({e})", file=sys.stderr)
         return 1
     json_shaper_lite_mcp.main()
     return 0
+
+
+def mcp_main():
+    """Entry point for the json-shaper-lite-mcp command: a friendly message if the mcp extra is missing."""
+    return run_mcp()
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv

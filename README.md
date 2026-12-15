@@ -14,7 +14,7 @@
 
 **One-line install:** `pipx install json-shaper-lite` (or `pip install json-shaper-lite`). The hosted version is a pay-per-use API. This free tool runs on your own computer.
 
-**Install in Claude Code:** `claude mcp add json-shaper-lite -- uvx json-shaper-lite mcp`  
+**Install in Claude Code:** `claude mcp add json-shaper-lite -- uvx --from "json-shaper-lite[mcp]" json-shaper-lite-mcp`  
 **Use it when you ask:** "Turn these key: value notes into JSON."
 
 [![Tests](https://github.com/tidybytetools/json-shaper-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/json-shaper-lite/actions/workflows/tests.yml)
@@ -89,7 +89,7 @@ Want the newest code from GitHub instead?
 pip install git+https://github.com/tidybytetools/json-shaper-lite
 ```
 
-Or just download `json_shaper_lite.py` and run it with `python3`. That one file uses only Python's standard library. (Installing with pip also adds the `mcp` package, which the MCP server needs.)
+Or just download `json_shaper_lite.py` and run it with `python3`. That one file uses only Python's standard library. The MCP server is optional: add the extra with `pip install "json-shaper-lite[mcp]"`.
 
 ## Use it
 
@@ -142,12 +142,12 @@ If your data is already JSON and just too nested, flatten-json is the better pic
 
 ## Use it from Claude Desktop or Cursor (MCP)
 
-There is a small free MCP server built in. It gives your AI app two tools. Both only read. They never write or change files, and they never use the internet. It needs [uv](https://docs.astral.sh/uv/).
+There is a small free MCP server (it needs the `mcp` extra: `pip install "json-shaper-lite[mcp]"`, or just use the `uvx` command below). It gives your AI app two tools. Both only read. They never write or change files, and they never use the internet. It needs [uv](https://docs.astral.sh/uv/).
 
 Run it by hand to check it starts (it waits quietly for an app to talk to it):
 
 ```
-uvx json-shaper-lite mcp
+uvx --from "json-shaper-lite[mcp]" json-shaper-lite-mcp
 ```
 
 Claude Desktop (`claude_desktop_config.json`) or Cursor (`~/.cursor/mcp.json`):
@@ -157,13 +157,13 @@ Claude Desktop (`claude_desktop_config.json`) or Cursor (`~/.cursor/mcp.json`):
   "mcpServers": {
     "json-shaper-lite": {
       "command": "uvx",
-      "args": ["json-shaper-lite", "mcp"]
+      "args": ["--from", "json-shaper-lite[mcp]", "json-shaper-lite-mcp"]
     }
   }
 }
 ```
 
-`uvx --from json-shaper-lite json-shaper-lite-mcp` starts the same server.
+`uvx --from "json-shaper-lite[mcp]" json-shaper-lite-mcp` starts the same server.
 
 Tools:
 
@@ -177,7 +177,7 @@ Both return `{"format": "csv", "data": [...]}`. `format` can be `auto`, `kv`, `c
 - **Use when:** you have plain text in `key: value` lines, CSV/TSV, or a Markdown table and need typed JSON.
 - **Don't use when:** the input is already JSON, it's app logs, or it's nested data. Use the paid version for logs.
 - **Input:** text on stdin or a file path. Optional `--format kv|csv|markdown`.
-- **MCP:** `uvx json-shaper-lite mcp` gives two read-only tools, `shape_text_to_json` and `shape_file_to_json`.
+- **MCP:** `uvx --from "json-shaper-lite[mcp]" json-shaper-lite-mcp` gives two read-only tools, `shape_text_to_json` and `shape_file_to_json`.
 - **Output:** with `--json`, one object: `{"ok": true, "format": "csv", "data": [...]}`. On error `ok` is false. Exit code 0 ok, 1 error.
 - Hint lines go to stderr only, and only in a terminal, so stdout is always clean JSON. See also [`llms.txt`](https://github.com/tidybytetools/json-shaper-lite/blob/main/llms.txt).
 

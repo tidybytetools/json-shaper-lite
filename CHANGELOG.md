@@ -2,6 +2,11 @@
 
 What changed in json-shaper-lite, newest first.
 
+## 1.2.0 - 2026-12-15
+
+- **Much smaller install.** The `mcp` package is now an optional extra: `pip install "json-shaper-lite[mcp]"`. The basic install no longer pulls in about 30 MB of MCP code. The MCP server works the same when the extra is installed. Without it, `json-shaper-lite-mcp` prints what to install and stops.
+- MCP app setups now start the server with `uvx --from "json-shaper-lite[mcp]" json-shaper-lite-mcp`. The old short command `uvx json-shaper-lite mcp` prints the install hint instead of starting.
+
 ## 1.1.4 - 2026-12-02
 
 - Links now point to tidybytetools.com. The package is also listed in the MCP Registry as `com.tidybytetools/json-shaper-lite`, under our own domain. No code changes.
