@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tidybytetools/json-shaper-lite",
+  "name": "com.tidybytetools/json-shaper-lite",
   "title": "json-shaper-lite",
   "description": "Free notes and tables to typed JSON. Use it when you ask: Turn these key: value notes into JSON.",
   "repository": {
