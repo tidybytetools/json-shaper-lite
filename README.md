@@ -8,6 +8,8 @@
 </p>
 
 # json-shaper-lite
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tidybytetools-json-shaper-lite-0c97e470/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tidybytetools-json-shaper-lite-0c97e470)
+
 
 <!-- tbt-top-cta -->
 [![Run it hosted, no install](https://img.shields.io/badge/Hosted%20%26%20pro%20options-tidybytetools.com-0b7285?style=for-the-badge)](https://tidybytetools.com/tools/json-shaper/?utm_source=github&utm_medium=readme_top_button&utm_campaign=json-shaper-lite)
