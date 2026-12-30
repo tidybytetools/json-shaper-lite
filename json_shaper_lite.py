@@ -18,6 +18,32 @@ def _num(v):
 def _key(k):
     return re.sub(r"[^a-z0-9]+", "_", k.strip().lower()).strip("_")
 
+
+def _unique_key(key, taken):
+    if key not in taken:
+        return key
+    n = 2
+    while f"{key}_{n}" in taken:
+        n += 1
+    return f"{key}_{n}"
+
+
+def _unique_headers(headers):
+    out, seen = [], set()
+    for i, key in enumerate(headers):
+        if key not in seen:
+            name = key
+        else:
+            future = set(headers[i + 1 :])
+            n = 2
+            while f"{key}_{n}" in seen or f"{key}_{n}" in future:
+                n += 1
+            name = f"{key}_{n}"
+        seen.add(name)
+        out.append(name)
+    return out
+
+
 def parse_kv(text):
     """'Key: value' or 'key=value' lines. Blank lines separate records."""
     records, cur = [], {}
@@ -26,7 +52,9 @@ def parse_kv(text):
             if cur: records.append(cur); cur = {}
             continue
         m = re.match(r"\s*([^:=]+?)\s*[:=]\s*(.*)$", line)
-        if m: cur[_key(m.group(1))] = _num(m.group(2))
+        if m:
+            k = _unique_key(_key(m.group(1)), cur)
+            cur[k] = _num(m.group(2))
     if cur: records.append(cur)
     return records[0] if len(records) == 1 else records
 
@@ -42,7 +70,7 @@ def parse_csv(text):
     except csv.Error: dialect = csv.excel
     rows = [r for r in csv.reader(io.StringIO(text.strip()), dialect) if any(c.strip() for c in r)]
     if not rows: return []
-    head = [_key(h) for h in rows[0]]
+    head = _unique_headers([_key(h) for h in rows[0]])
     return [_record(head, r, i) for i, r in enumerate(rows[1:], start=2)]
 
 def parse_markdown_table(text):
@@ -52,7 +80,7 @@ def parse_markdown_table(text):
     if not cells: return []
     if len(cells) > 1 and all(re.fullmatch(r":?-+:?", c) for c in cells[1]):
         del cells[1]
-    head = [_key(h) for h in cells[0]]
+    head = _unique_headers([_key(h) for h in cells[0]])
     return [_record(head, r, i) for i, r in enumerate(cells[1:], start=2)]
 
 def detect(text):
