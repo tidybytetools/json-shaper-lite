@@ -4,6 +4,19 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import json_shaper_lite as js
 
 class T(unittest.TestCase):
+    def test_repeated_keys_keep_every_value(self):
+        for parse, text in [
+            (js.parse_csv, "Name,name:,Name\nA,B,C"),
+            (js.parse_csv, "Name\tName\tName\nA\tB\tC"),
+            (js.parse_markdown_table, "|Name|name:|Name|\n|---|---|---|\n|A|B|C|"),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(parse(text), [{"name": "A", "name_2": "B", "name_3": "C"}])
+        self.assertEqual(js.parse_kv("Name: A\nname: B\n\nName: C"),
+                         [{"name": "A", "name_2": "B"}, {"name": "C"}])
+        self.assertEqual(js.parse_csv("name,name_2,name\nA,B,C"),
+                         [{"name": "A", "name_2": "B", "name_3": "C"}])
+
     def test_kv(self): self.assertEqual(js.shape("a: 1")["data"], {"a": 1})
     def test_kv_types(self):
         self.assertEqual(js.shape("Name: Ada\nAge: 36\nActive: yes\nNote: null")["data"],

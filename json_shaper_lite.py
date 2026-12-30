@@ -18,6 +18,23 @@ def _num(v):
 def _key(k):
     return re.sub(r"[^a-z0-9]+", "_", k.strip().lower()).strip("_")
 
+def _unique_key(key, used):
+    suffix = 2
+    candidate = key
+    while candidate in used:
+        candidate = f"{key}_{suffix}"
+        suffix += 1
+    return candidate
+
+def _headers(row):
+    used = set()
+    head = []
+    for cell in row:
+        key = _unique_key(_key(cell), used)
+        used.add(key)
+        head.append(key)
+    return head
+
 def parse_kv(text):
     """'Key: value' or 'key=value' lines. Blank lines separate records."""
     records, cur = [], {}
@@ -26,7 +43,7 @@ def parse_kv(text):
             if cur: records.append(cur); cur = {}
             continue
         m = re.match(r"\s*([^:=]+?)\s*[:=]\s*(.*)$", line)
-        if m: cur[_key(m.group(1))] = _num(m.group(2))
+        if m: cur[_unique_key(_key(m.group(1)), cur)] = _num(m.group(2))
     if cur: records.append(cur)
     return records[0] if len(records) == 1 else records
 
@@ -42,7 +59,7 @@ def parse_csv(text):
     except csv.Error: dialect = csv.excel
     rows = [r for r in csv.reader(io.StringIO(text.strip()), dialect) if any(c.strip() for c in r)]
     if not rows: return []
-    head = [_key(h) for h in rows[0]]
+    head = _headers(rows[0])
     return [_record(head, r, i) for i, r in enumerate(rows[1:], start=2)]
 
 def parse_markdown_table(text):
@@ -52,7 +69,7 @@ def parse_markdown_table(text):
     if not cells: return []
     if len(cells) > 1 and all(re.fullmatch(r":?-+:?", c) for c in cells[1]):
         del cells[1]
-    head = [_key(h) for h in cells[0]]
+    head = _headers(cells[0])
     return [_record(head, r, i) for i, r in enumerate(cells[1:], start=2)]
 
 def detect(text):
