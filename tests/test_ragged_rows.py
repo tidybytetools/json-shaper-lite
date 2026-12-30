@@ -56,6 +56,29 @@ class RaggedRows(unittest.TestCase):
             with self.subTest(row=row), self.assertRaisesRegex(ValueError, "row 2 has 3 fields, expected 2"):
                 js.shape("|x|y|\n|-|-|\n" + row)
 
+    def test_markdown_escaped_pipes_are_cell_content(self):
+        table = "|Name|Note|\n|---|---|\n" + "\n".join(
+            (r"|A|x \| y|", r"|B|\|start|", r"|C|end\||", r"|D|end\|", r"|E|\||")
+        )
+        self.assertEqual(js.shape(table)["data"], [
+            {"name": "A", "note": "x | y"},
+            {"name": "B", "note": "|start"},
+            {"name": "C", "note": "end|"},
+            {"name": "D", "note": "end|"},
+            {"name": "E", "note": "|"},
+        ])
+
+    def test_markdown_preserves_empty_cells_and_unrelated_backslashes(self):
+        table = "|x|y|z|\n|-|-|-|\n" + r"|C:\temp||one\|two|" + "\n" + r"|a\\|b|c|"
+        self.assertEqual(js.shape(table)["data"], [
+            {"x": r"C:\temp", "y": None, "z": "one|two"},
+            {"x": "a\\\\", "y": "b", "z": "c"},
+        ])
+
+    def test_csv_keeps_escaped_pipe_text_unchanged(self):
+        self.assertEqual(js.shape("Name,Note\nA,x \\| y", "csv")["data"],
+                         [{"name": "A", "note": r"x \| y"}])
+
     def test_cli_long_row_is_clean_error(self):
         code, out, err = run_main(["--format", "csv"], "x,y\n1,2,3\n")
         self.assertEqual(code, 1)

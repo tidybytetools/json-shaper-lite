@@ -45,10 +45,30 @@ def parse_csv(text):
     head = [_key(h) for h in rows[0]]
     return [_record(head, r, i) for i, r in enumerate(rows[1:], start=2)]
 
+def _markdown_cells(line):
+    """Split a framed row, treating an unescaped pipe as a delimiter."""
+    cells, cell = [], []
+    backslashes = 0
+    # Only the outer pipes frame the row. Adjacent pipes delimit empty cells.
+    for char in line[1:]:
+        if char == "|":
+            if backslashes % 2:
+                cell.pop()  # Remove only the escape before this pipe.
+                cell.append(char)
+            else:
+                cells.append("".join(cell).strip())
+                cell = []
+        else:
+            cell.append(char)
+        backslashes = backslashes + 1 if char == "\\" else 0
+    # A final unescaped delimiter is the optional closing frame, not a cell.
+    if cell or not cells:
+        cells.append("".join(cell).strip())
+    return cells
+
 def parse_markdown_table(text):
     lines = [l.strip() for l in text.splitlines() if l.strip().startswith("|")]
-    # Only the outer pipes frame the row. Adjacent pipes delimit empty cells.
-    cells = [[c.strip() for c in line[1:].removesuffix("|").split("|")] for line in lines]
+    cells = [_markdown_cells(line) for line in lines]
     if not cells: return []
     if len(cells) > 1 and all(re.fullmatch(r":?-+:?", c) for c in cells[1]):
         del cells[1]
