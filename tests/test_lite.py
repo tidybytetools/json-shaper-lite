@@ -15,6 +15,25 @@ class T(unittest.TestCase):
         r = js.shape("Item;Price\nTea;2.5\nCake;4", "csv")["data"]
         self.assertEqual(r, [{"item": "Tea", "price": 2.5}, {"item": "Cake", "price": 4}])
     def test_md(self): self.assertEqual(js.shape("|a|\n|-|\n|z|")["data"], [{"a": "z"}])
+    def test_duplicate_keys_markdown(self):
+        self.assertEqual(
+            js.shape("|Name|name:|\n|---|---|\n|A|B|\n")["data"],
+            [{"name": "A", "name_2": "B"}],
+        )
+    def test_duplicate_keys_csv(self):
+        self.assertEqual(
+            js.shape("Name,name:,NAME\nA,B,C\n")["data"],
+            [{"name": "A", "name_2": "B", "name_3": "C"}],
+        )
+        self.assertEqual(
+            js.shape("Name,Name,Name_2\nA,B,C\n")["data"],
+            [{"name": "A", "name_3": "B", "name_2": "C"}],
+        )
+    def test_duplicate_keys_kv(self):
+        self.assertEqual(
+            js.shape("Name: A\nname?: B\n")["data"],
+            {"name": "A", "name_2": "B"},
+        )
     def test_detect(self):
         self.assertEqual(js.detect("|a|b|\n|-|-|\n|1|2|"), "markdown")
         self.assertEqual(js.detect("x,y\n1,2"), "csv")
